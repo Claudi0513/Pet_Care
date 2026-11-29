@@ -29,3 +29,6 @@
 @media (max-width: 560px) { .tabs { flex-wrap: wrap; overflow-x: visible; } }
 
 .benefits li { background: var(--green-900); }
+
+/* HU-05: datos de la mascota en una sola fila */
+.pet-card dl { grid-template-columns: repeat(3, minmax(0, 1fr)); }
