@@ -27,7 +27,7 @@ Criterios de aceptación:
 - Junto a cada pestaña de "Mis citas" aparece un contador con diseño destacado.
 - El contador refleja la cantidad real de citas de cada pestaña.
 
-Responsable: [Claudia Patricia Solano Sepulveda]
+Responsable: Claudia Patricia Solano Sepulveda
 
 ## HU-04. Mejorar la presentación del inicio de sesión
 **Como** usuario que ingresa a PetCare, **quiero** textos e indicaciones claras en el formulario de ingreso, **para** saber qué datos debo escribir.
