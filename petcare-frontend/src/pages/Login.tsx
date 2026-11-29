@@ -96,19 +96,19 @@ export default function Login() {
       <section className="auth-form">
         <div className="auth-card">
           <div className="mark"><Paw /></div>
-          <h1>Bienvenido de nuevo</h1>
-          <p className="lead">Ingresa para ver y agendar las citas de tus mascotas.</p>
+          <h1>Bienvenido de nuevo a PetCare</h1>
+          <p className="lead">Ingresa con tus credenciales registradas para ver y agendar las citas de tus mascotas.</p>
           <form className="form" onSubmit={onSubmit} noValidate>
-            <Field id="email" label="Correo electrónico" error={errors.email && 'Escribe un correo válido, por ejemplo nombre@correo.com.'}>
+            <Field id="email" label="Correo electrónico" hint="Usa el correo con el que creaste tu cuenta." error={errors.email && 'Escribe un correo válido, por ejemplo nombre@correo.com.'}>
               <input
-                className="input" id="email" type="email" placeholder="tucorreo@ejemplo.com" autoComplete="email"
+                className="input" id="email" type="email" placeholder="Ej.: nombre@correo.com" autoComplete="email"
                 value={email} onChange={(e) => { setEmail(e.target.value); setErrors({ ...errors, email: false }); }}
               />
             </Field>
-            <Field id="pass" label="Contraseña" error={errors.pass && 'Escribe tu contraseña.'}>
+            <Field id="pass" label="Contraseña" hint="Recuerda que se distinguen mayúsculas y minúsculas." error={errors.pass && 'Escribe tu contraseña.'}>
               <div className="input-wrap">
                 <input
-                  className="input" id="pass" type={show ? 'text' : 'password'} placeholder="••••••••" autoComplete="current-password"
+                  className="input" id="pass" type={show ? 'text' : 'password'} placeholder="Escribe tu contraseña" autoComplete="current-password"
                   value={pass} onChange={(e) => { setPass(e.target.value); setErrors({ ...errors, pass: false }); }}
                 />
                 <button type="button" className="toggle-pass" aria-label={show ? 'Ocultar contraseña' : 'Mostrar contraseña'} onClick={() => setShow(!show)}>
