@@ -193,22 +193,25 @@ function ShellInner({ isClinic }: { isClinic: boolean }) {
         <Outlet />
       </main>
 
-      {confirmLogout && (
-        <Modal
-          size="sm"
-          icon={<LogOut className="i" aria-hidden="true" />}
-          title="¿Cerrar sesión?"
-          onClose={() => setConfirmLogout(false)}
-          footer={
-            <>
-              <button className="btn btn-outline" onClick={() => setConfirmLogout(false)}>Cancelar</button>
-              <button className="btn btn-primary" onClick={() => { logout(); navigate('/login'); }}>Cerrar sesión</button>
-            </>
-          }
-        >
-          <p className="muted">Tendrás que ingresar de nuevo con tu correo y contraseña.</p>
-        </Modal>
-      )}
+{confirmLogout && (
+  <Modal
+    size="sm"
+    icon={<LogOut className="i" aria-hidden="true" />}
+    title="¿Estás seguro de que deseas cerrar sesión?"
+    onClose={() => setConfirmLogout(false)}
+    footer={
+      <>
+        <button className="btn btn-outline" onClick={() => setConfirmLogout(false)}>Continuar en PetCare</button>
+        <button className="btn btn-primary" onClick={() => { logout(); navigate('/login'); }}>Sí, cerrar sesión</button>
+      </>
+    }
+  >
+    <p className="muted">
+      Al cerrar sesión, deberás ingresar nuevamente con tu
+      correo y contraseña para acceder a PetCare.
+    </p>
+  </Modal>
+)}
     </div>
   );
 }
