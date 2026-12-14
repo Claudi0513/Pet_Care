@@ -7,7 +7,7 @@ import {
   toMinutes,
 } from '../utils.js';
 import { getBooking } from './bookings.js';
-import { parsePet } from './pets.js';
+import { parsePet } from '../validators/petValidator.js';
 
 const router = Router();
 router.use(requireAuth, requireRole('proveedor'));

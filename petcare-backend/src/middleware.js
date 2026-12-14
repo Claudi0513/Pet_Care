@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { config } from './config.js';
-import { query } from './db.js';
+import { findSessionUser } from './repositories/userRepository.js';
 import { HttpError, forbidden } from './utils.js';
 
 export async function requireAuth(req, _res, next) {
@@ -15,14 +15,9 @@ export async function requireAuth(req, _res, next) {
     throw new HttpError(401, 'La sesión expiró. Inicie sesión de nuevo');
   }
 
-  const { rows } = await query(
-    `SELECT u.id, u.name, u.email, u.phone, u.role, p.id AS provider_id
-       FROM users u LEFT JOIN providers p ON p.user_id = u.id
-      WHERE u.id = $1`,
-    [payload.sub],
-  );
-  if (!rows[0]) throw new HttpError(401, 'El usuario ya no existe');
-  req.user = rows[0];
+  const user = await findSessionUser(payload.sub);
+  if (!user) throw new HttpError(401, 'El usuario ya no existe');
+  req.user = user;
   next();
 }
 
