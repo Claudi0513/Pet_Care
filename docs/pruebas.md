@@ -8,7 +8,7 @@ datos de prueba recién cargados.
 | Tipo | Herramienta | Resultado |
 |---|---|---|
 | Instalación limpia (sin imágenes, volúmenes ni red previos) | `docker compose build` + `up -d` | Correcta |
-| Backend · pruebas unitarias | `node:test` · [tests/unit/](../petcare-backend/tests/unit/) | **18 de 18** |
+| Backend · pruebas unitarias | `node:test` · [tests/unit/](../petcare-backend/tests/unit/) | **38 de 38** (20 nuevas tras la reingeniería) |
 | Backend · pruebas de la API | `node:test` · [tests/api/](../petcare-backend/tests/api/) | **63 de 63** (se pueden repetir) |
 | Frontend · pruebas unitarias y de componentes | Vitest + Testing Library · [tests/](../petcare-frontend/tests/) | **25 de 25** |
 | Flujos de la interfaz en el navegador | Playwright con Microsoft Edge, 1440 × 900 y móvil 390 × 844 | **41 de 41** |
@@ -22,7 +22,7 @@ Con los contenedores levantados:
 
 | Dónde | Comando | Qué corre |
 |---|---|---|
-| `petcare-backend/` | `docker compose exec backend npm test` | Unitarias + API (81) |
+| `petcare-backend/` | `docker compose exec backend npm test` | Unitarias + API (101) |
 | `petcare-backend/` | `docker compose exec backend npm run test:unit` | Solo unitarias (no tocan la base de datos) |
 | `petcare-backend/` | `docker compose exec backend npm run test:api` | Solo API |
 | `petcare-frontend/` | `docker compose exec frontend npm test` | Frontend (25) |
@@ -42,6 +42,8 @@ docker compose up -d
 | Archivo | Casos |
 |---|---|
 | `petcare-backend/tests/unit/utils.test.js` | <ul><li>Conversión de horas.</li><li>Formatos de hora, fecha y correo.</li><li>Suma de días cruzando mes y año.</li><li>Día de la semana y hora de Bogotá.</li><li>Limpieza de datos.</li><li>Errores por campo.</li></ul> |
+| `petcare-backend/tests/unit/validators.test.js` | <ul><li>Registro de dueño y proveedor, contraseña y autorización de datos.</li><li>Ficha de mascota y de paciente de mostrador.</li><li>Contacto de una urgencia, filtros de citas y cambio de estado sin cuerpo.</li><li>Servicios, franjas del horario y filtros de búsqueda.</li></ul> |
+| `petcare-backend/tests/unit/bookingRules.test.js` | <ul><li>Transiciones de estado permitidas para el dueño y el proveedor.</li><li>Estados finales sin salida.</li><li>Atendida solo hoy o antes; el dueño no cancela citas pasadas.</li><li>Hora final de la cita.</li></ul> |
 | `petcare-backend/tests/unit/slots.test.js` | <ul><li>Horas libres cada 30 minutos.</li><li>Exclusión de horas cruzadas con otra cita.</li><li>Varias franjas en un día.</li><li>Fechas pasadas y servicios más largos que la franja.</li><li>Validación de hora libre para la clínica.</li></ul> |
 | `petcare-frontend/tests/format.test.ts` | <ul><li>Pesos colombianos.</li><li>Fechas en español y horas de 12 horas.</li><li>Duraciones, edad y peso.</li><li>Códigos de historia clínica e iniciales.</li><li>Etiquetas de estado.</li></ul> |
 | `petcare-frontend/tests/api.test.ts` | <ul><li>Token con o sin «Recordarme».</li><li>Encabezados y cuerpo JSON.</li><li>Respuestas 204.</li><li>Errores con detalles por campo.</li><li>Sin conexión.</li><li>Cierre de sesión ante un 401.</li></ul> |
