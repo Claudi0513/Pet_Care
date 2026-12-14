@@ -44,13 +44,32 @@ export default function MisCitas() {
         title="Mis citas"
         actions={<Link className="btn btn-primary btn-lg" to="/buscar"><Plus className="i" aria-hidden="true" />Nueva reserva</Link>}
       />
-      <div className="tabs" role="tablist">
-        {TABS.map((t) => (
-          <button key={t.key} className="tab" role="tab" aria-selected={tab === t.key} onClick={() => setTab(t.key)}>
-            {t.label} ({all.filter((b) => t.match(b, today)).length})
-          </button>
-        ))}
-      </div>
+   <div className="tabs" role="tablist">
+  {TABS.map((t) => (
+    <button
+      key={t.key}
+      className="tab"
+      role="tab"
+      aria-selected={tab === t.key}
+      onClick={() => setTab(t.key)}
+    >
+      {t.label}
+      <span
+        style={{
+          marginLeft: '8px',
+          padding: '4px 10px',
+          borderRadius: '20px',
+          backgroundColor: '#DCFCE7',
+          color: '#166534',
+          fontSize: '12px',
+          fontWeight: 800
+        }}
+      >
+        {all.filter((b) => t.match(b, today)).length}
+      </span>
+    </button>
+  ))}
+</div>
       {list.length === 0 ? (
         <Empty
           icon={<Calendar className="i" style={{ width: 44, height: 44 }} aria-hidden="true" />}
