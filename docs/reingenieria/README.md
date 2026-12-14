@@ -42,3 +42,27 @@ Cada fase se integra con un pull request hacia `desarrollo`; nada se confirma di
 | `npm run analisis -- --md ../docs/reingenieria/analisis-antes` | Lo mismo, guardado como Markdown (con diagrama Mermaid) y DOT |
 | `npm run caracterizacion > respuestas.json` | Guarda las respuestas de 36 llamadas a la API para comparar antes y después |
 | `npm test` | Pruebas unitarias y de la API |
+
+## Resultados
+
+Informe completo: [analisis-despues.md](analisis-despues.md). Las métricas excluyen `seed.js`.
+
+| Métrica | Antes | Después |
+|---|--:|--:|
+| Llamadas a `query()` en `routes/` | 57 | 0 |
+| Sentencias SQL escritas en `routes/` | 53 | 0 |
+| Líneas de código en `routes/` | 754 | 84 |
+| Complejidad máxima de un manejador de endpoint | 23 | 2 |
+| Complejidad promedio por manejador | 5,1 | 1,1 |
+| Manejadores con complejidad > 10 | 6 | 0 |
+| Funciones con complejidad > 10 | 3 | 0 |
+| Complejidad máxima de una función | 21 | 10 |
+| Dependencias de una ruta a otra ruta | 2 | 0 |
+| Sentencias SQL repetidas | 4 | 1 (`SELECT 1` de la verificación de salud) |
+| Módulos en `src/` | 13 | 33 |
+| Líneas de código en `src/` | 992 | 1214 |
+| Pruebas del backend | 81 | 101 (20 unitarias nuevas) |
+
+- Las 81 pruebas originales pasan sin cambios en cada fase.
+- Las 36 respuestas capturadas con `npm run caracterizacion` son idénticas antes y después.
+- El código creció un 22 % porque cada capa vive en su propio archivo, con un comentario que explica su papel.
