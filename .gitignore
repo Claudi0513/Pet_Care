@@ -24,3 +24,6 @@ dist/
 .env.local
 *.log
 *.tsbuildinfo
+
+# Salidas locales de la reingeniería (se comparan, no se versionan)
+respuestas-*.json

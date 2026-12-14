@@ -223,7 +223,7 @@ Tenga en cuenta:
 
 | Conjunto | Qué cubre | Cómo correrlo | Resultado |
 |---|---|---|---|
-| Backend · unitarias | Validaciones, fechas y cálculo de horas libres | `docker compose exec backend npm run test:unit` | 18 de 18 |
+| Backend · unitarias | Validaciones, fechas, cálculo de horas libres, validadores y reglas de las citas | `docker compose exec backend npm run test:unit` | 38 de 38 |
 | Backend · API | Autenticación, permisos, búsqueda, mascotas, reservas, estados, clínica y configuración | `docker compose exec backend npm run test:api` | 63 de 63 |
 | Frontend | Formatos, cliente de la API, sesión e inicio de sesión | `docker compose exec frontend npm test` | 25 de 25 |
 | Interfaz en navegador | 41 flujos completos de clínica y dueño, automatizados con Playwright | ver [docs/pruebas.md](docs/pruebas.md) | 41 de 41 |
@@ -248,7 +248,12 @@ PetCare/
 │   │   ├── config.js        variables de entorno
 │   │   ├── db.js · schema.sql · seed.js
 │   │   ├── middleware.js · slots.js · utils.js
-│   │   └── routes/          auth, providers, pets, bookings, clinic, my
+│   │   ├── routes/          auth, providers, pets, bookings, clinic, my (solo HTTP)
+│   │   ├── services/        casos de uso y transacciones
+│   │   ├── validators/      validación de los datos de entrada
+│   │   ├── domain/          reglas puras de las citas
+│   │   └── repositories/    consultas SQL por tabla
+│   ├── tools/               análisis de código y captura de respuestas
 │   └── tests/               unit/ y api/
 └── petcare-frontend/
     ├── docker-compose.yml
@@ -259,10 +264,10 @@ PetCare/
     └── tests/
 ```
 
-Para agregar un módulo nuevo a la API:
-1. Cree el archivo en `src/routes/`.
-2. Regístrelo en el objeto `routes` de `src/app.js`.
-3. Agregue sus pruebas en `tests/api/`.
+Para agregar un módulo nuevo a la API (ver las capas en [docs/arquitectura.md](docs/arquitectura.md#capas-del-backend)):
+1. Escriba el SQL en `src/repositories/`, la validación en `src/validators/` y el caso de uso en `src/services/`.
+2. Cree la ruta en `src/routes/`, que solo llama al servicio, y regístrela en el objeto `routes` de `src/app.js`.
+3. Agregue sus pruebas en `tests/unit/` (validadores y reglas) y `tests/api/`.
 
 ## 8. Comandos útiles
 

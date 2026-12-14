@@ -34,6 +34,29 @@ flowchart LR
   así que un módulo nuevo se agrega en una línea.
 - Zona horaria: **America/Bogota**. Las fechas de citas y los horarios libres se calculan con la hora de Colombia.
 
+## Capas del backend
+
+Desde la reingeniería de diciembre de 2026 ([docs/reingenieria](reingenieria/README.md)), cada petición recorre
+cuatro capas y cada una solo conoce a la siguiente:
+
+```mermaid
+flowchart LR
+    R["routes/<br/>HTTP: lee la petición<br/>y responde"] --> S["services/<br/>casos de uso y<br/>transacciones"]
+    S --> V["validators/<br/>datos de entrada"]
+    S --> D["domain/ · slots.js<br/>reglas de las citas<br/>y de la agenda"]
+    S --> P["repositories/<br/>único lugar con SQL"]
+    D --> P
+    P --> DB[(PostgreSQL)]
+```
+
+| Capa | Carpeta | Responsabilidad | Ejemplo |
+|---|---|---|---|
+| Rutas | `src/routes/` | Traducir HTTP: parámetros, código de estado y JSON. No tienen SQL ni reglas | `routes/bookings.js` |
+| Servicios | `src/services/` | Casos de uso: orden de las validaciones, reglas de negocio y transacciones | `bookingService.createByOwner` |
+| Validadores | `src/validators/` | Limpiar y validar los datos de entrada; lanzan `400` con `details` por campo | `parseOwnerBooking` |
+| Dominio | `src/domain/`, `src/slots.js` | Reglas puras (transiciones de estado, hora final) y cálculo de horas libres | `statusChangeProblem` |
+| Repositorios | `src/repositories/` | Consultas SQL parametrizadas por tabla | `bookingRepository.insert` |
+
 ## Flujo de una reserva
 
 ```mermaid
