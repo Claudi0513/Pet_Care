@@ -14,8 +14,8 @@ function businessErrors(d) {
   };
 }
 
-export function parseRegistration(b = {}) {
-  const data = {
+function readRegistration(b) {
+  return {
     name: str(b.name),
     email: str(b.email).toLowerCase(),
     password: typeof b.password === 'string' ? b.password : '',
@@ -28,16 +28,23 @@ export function parseRegistration(b = {}) {
     neighborhood: str(b.neighborhood),
     address: str(b.address),
   };
-  assertValid({
-    name: data.name.length < 3 && 'Escriba su nombre completo',
-    email: !isEmail(data.email) && 'Correo electrónico no válido',
-    document: (data.document.length < 6 || data.document.length > 12) && 'Escriba un documento válido',
-    phone: data.phone.length !== 10 && 'El celular debe tener 10 dígitos',
-    password: weakPassword(data.password) && 'Mínimo 8 caracteres, con letras y números',
-    role: !data.role && 'Seleccione si es dueño o proveedor',
-    consent: b.consent !== true && 'Debe autorizar el tratamiento de datos personales',
-    ...(data.role === 'proveedor' ? businessErrors(data) : {}),
-  });
+}
+
+function personErrors(d, consent) {
+  return {
+    name: d.name.length < 3 && 'Escriba su nombre completo',
+    email: !isEmail(d.email) && 'Correo electrónico no válido',
+    document: (d.document.length < 6 || d.document.length > 12) && 'Escriba un documento válido',
+    phone: d.phone.length !== 10 && 'El celular debe tener 10 dígitos',
+    password: weakPassword(d.password) && 'Mínimo 8 caracteres, con letras y números',
+    role: !d.role && 'Seleccione si es dueño o proveedor',
+    consent: consent !== true && 'Debe autorizar el tratamiento de datos personales',
+  };
+}
+
+export function parseRegistration(b = {}) {
+  const data = readRegistration(b);
+  assertValid({ ...personErrors(data, b.consent), ...(data.role === 'proveedor' ? businessErrors(data) : {}) });
   return data;
 }
 
